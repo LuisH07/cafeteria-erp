@@ -12,14 +12,14 @@ from __future__ import annotations
 import sys
 from pathlib import Path
 
-from sqlalchemy import text
+from sqlalchemy import create_engine, text
+from sqlalchemy.pool import NullPool
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 if str(ROOT_DIR) not in sys.path:
     sys.path.insert(0, str(ROOT_DIR))
 
 from src.config.settings import load_settings
-from src.db.connection import get_connection
 
 
 def ping_database() -> None:
@@ -32,19 +32,32 @@ def ping_database() -> None:
             "com o nome DATABASE_URL."
         )
 
-    with get_connection() as conn:
-        row = conn.execute(
-            text(
-                """
-                SELECT
-                    current_database() AS database_name,
-                    NOW() AS server_time,
-                    (SELECT COUNT(*) FROM usuarios) AS total_usuarios,
-                    (SELECT COUNT(*) FROM vendas) AS total_vendas,
-                    (SELECT COUNT(*) FROM insumos) AS total_insumos
-                """
-            )
-        ).mappings().first()
+    connect_args: dict[str, object] = {}
+    if settings.database_url.startswith("postgresql+psycopg://"):
+        connect_args["prepare_threshold"] = None
+
+    engine = create_engine(
+        settings.database_url,
+        poolclass=NullPool,
+        connect_args=connect_args,
+        future=True,
+    )
+    try:
+        with engine.connect() as conn:
+            row = conn.execute(
+                text(
+                    """
+                    SELECT
+                        current_database() AS database_name,
+                        NOW() AS server_time,
+                        (SELECT COUNT(*) FROM usuarios) AS total_usuarios,
+                        (SELECT COUNT(*) FROM vendas) AS total_vendas,
+                        (SELECT COUNT(*) FROM insumos) AS total_insumos
+                    """
+                )
+            ).mappings().first()
+    finally:
+        engine.dispose()
 
     if not row:
         raise RuntimeError("A consulta de keep-alive não retornou resultados.")
