@@ -106,9 +106,9 @@ Com o sistema, é possível gerenciar cadastros e **fichas técnicas (receitas)*
 
 | Documento | Conteúdo |
 |-----------|----------|
-| [`docs/DOCUMENTACAO_1VA.md`](docs/DOCUMENTACAO_1VA.md) | Documentação técnica oficial da 1ª VA (escopo, módulos, arquitetura, integrações e regras de negócio) |
-| [`docs/DOCUMENTACAO_2VA.md`](docs/DOCUMENTACAO_2VA.md) | Documentação analítica oficial da 2ª VA (catálogo de KPIs, diagnóstico de padrões e recomendações) |
-| [`docs/MER.md`](docs/MER.md) | Diagrama Entidade-Relacionamento (MER), dicionário das 19 tabelas e especificação das 6 views BI |
+| [`docs/documentacao-1va.pdf`](docs/documentacao-1va.pdf) | Documentação técnica oficial da 1ª VA em formato ABNT (escopo, módulos, arquitetura, MER, dicionário das 19 tabelas, integrações e regras de negócio) |
+| [`docs/documentacao-2va.pdf`](docs/documentacao-2va.pdf) | Documentação analítica oficial da 2ª VA em formato ABNT (arquitetura analítica, 6 views SQL, catálogo dos 18 KPIs, diagnóstico de padrões e recomendações gerenciais) |
+| [`docs/especificacao.md`](docs/especificacao.md) | Especificação da disciplina e critérios de avaliação da 1ª VA (ERP) e 2ª VA (Dashboard BI) |
 
 ---
 
