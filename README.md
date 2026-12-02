@@ -109,7 +109,6 @@ Com o sistema, é possível gerenciar cadastros e **fichas técnicas (receitas)*
 | [`docs/DOCUMENTACAO_1VA.md`](docs/DOCUMENTACAO_1VA.md) | Documentação técnica oficial da 1ª VA (escopo, módulos, arquitetura, integrações e regras de negócio) |
 | [`docs/DOCUMENTACAO_2VA.md`](docs/DOCUMENTACAO_2VA.md) | Documentação analítica oficial da 2ª VA (catálogo de KPIs, diagnóstico de padrões e recomendações) |
 | [`docs/MER.md`](docs/MER.md) | Diagrama Entidade-Relacionamento (MER), dicionário das 19 tabelas e especificação das 6 views BI |
-| [`docs/GUIA_DEPLOY_SUPABASE_GOOGLE.md`](docs/GUIA_DEPLOY_SUPABASE_GOOGLE.md) | Passo a passo completo para Supabase, Google Cloud Console OAuth e Streamlit Community Cloud |
 
 ---
 
@@ -237,8 +236,6 @@ TEST_DATABASE_URL="$TEST_DATABASE_URL" pytest tests/test_bi_kpis.py -v
 
 * **Aplicação publicada (Produção):** [https://cafeteria-erp.streamlit.app/](https://cafeteria-erp.streamlit.app/)
 * **Callback OAuth (Produção):** `https://cafeteria-erp.streamlit.app/oauth2callback`
-
-A publicação oficial segue o fluxo integrado entre **GitHub**, **Supabase** e **Streamlit Community Cloud** (detalhado em [`docs/GUIA_DEPLOY_SUPABASE_GOOGLE.md`](docs/GUIA_DEPLOY_SUPABASE_GOOGLE.md)):
 
 | Branch | Papel no fluxo |
 |---|---|
